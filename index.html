@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Message: Aaisha Has Awakened!</title>
+    <style>
+        /* --- CUTE / BIRTHDAY SYSTEM STYLES --- */
+        :root {
+            --text-color: #4a4a4a; /* Soft dark grey for readability */
+            --primary-accent: #ff6b9e; /* Bright cute pink */
+            --level-up-accent: #a855f7; /* Pretty pastel purple */
+            --max-stat-accent: #ff8fa3; /* Soft rose pink */
+            --funny-stat-accent: #f97316; /* Peach/Orange */
+            --error-accent: #f43f5e; /* Hot pink/red */
+            --font-main: 'Segoe UI', 'Nunito', 'Quicksand', sans-serif;
+        }
+
+        /* BEAUTIFUL PASTEL ANIMATED BACKGROUND */
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* BRIGHT GLASSMORPHISM BASE STYLES */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.5); /* Frosted white */
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.8); 
+            box-shadow: 0 8px 32px 0 rgba(255, 154, 158, 0.3); /* Soft pink shadow */
+        }
+
+        /* --- THE VAULT STYLES --- */
+        #vault-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: transparent;
+            z-index: 1000;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+            backdrop-filter: blur(25px); 
+        }
+        
+        .vault-box {
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h2 { color: var(--primary-accent); text-transform: uppercase; letter-spacing: 2px; font-weight: 800; text-shadow: 0 2px 5px rgba(255, 107, 158, 0.2); }
+
+        input[type="password"] {
+            padding: 14px;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 107, 158, 0.3);
+            color: var(--primary-accent);
+            margin-bottom: 25px;
+            text-align: center;
+            outline: none;
+            width: 80%;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 15px rgba(255, 107, 158, 0.4);
+            background: #fff;
+        }
+
+        button.unlock-btn {
+            padding: 14px 35px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.5);
+        }
+
+        button.unlock-btn:hover { 
+            box-shadow: 0 0 25px rgba(255, 117, 140, 0.8); 
+            transform: translateY(-3px);
+        }
+
+        #error-msg { color: var(--error-accent); margin-top: 15px; display: none; font-weight: bold; }
+
+        /* --- MAIN CONTENT STYLES --- */
+        #main-content { display: none; padding: 20px; margin-top: 30px; }
+
+        .level-up-banner {
+            padding: 35px;
+            margin: 40px auto;
+            max-width: 650px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.2) 100%);
+        }
+
+        .level-up-banner h1 { 
+            color: var(--primary-accent); 
+            text-transform: uppercase; 
+            letter-spacing: 4px;
+            font-size: 3.2em;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #fff;
+        }
+        
+        .level-up-banner h2 {
+            color: var(--level-up-accent);
+            margin-top: 0;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+            text-align: left;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .stat-row { margin-bottom: 25px; }
+        .stat-name { font-weight: bold; margin-bottom: 5px; color: var(--primary-accent); font-size: 1.2em; }
+        .stat-desc { font-size: 0.9em; color: #5a5a5a; margin-bottom: 8px; font-style: italic; }
+        
+        .stat-bar-bg {
+            width: 100%; background-color: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 10px; height: 20px; overflow: hidden; position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .stat-bar-fill {
+            height: 100%; background: linear-gradient(90deg, #ff9a9e, #fecfef);
+            width: 0%; transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 154, 158, 0.6);
+        }
+
+        /* Custom Stat Colors */
+        .stat-max { background: linear-gradient(90deg, #a18cd1, #fbc2eb); box-shadow: 0 0 10px rgba(161, 140, 209, 0.6); }
+        .max-name { color: var(--level-up-accent) !important; }
+        
+        .stat-funny { background: linear-gradient(90deg, #fbc2eb, #a6c1ee); box-shadow: 0 0 10px rgba(166, 193, 238, 0.6); }
+        .funny-name { color: #5b86e5 !important; }
+        
+        .stat-negative { background: linear-gradient(270deg, #ff758c, #ff7eb3); box-shadow: 0 0 10px rgba(255, 117, 140, 0.6); width: 0%; float: right;}
+        .negative-name { color: var(--error-accent) !important; }
+
+        /* --- MCQ SECTION --- */
+        .mcq-container {
+            max-width: 700px; margin: 0 auto; padding-bottom: 80px; text-align: left;
+        }
+
+        .mcq-card {
+            border-left: 6px solid var(--primary-accent);
+            border-radius: 15px; padding: 30px; margin-bottom: 35px;
+            opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out;
+        }
+
+        .mcq-card.visible { opacity: 1; transform: translateY(0); }
+
+        .mcq-question { color: var(--level-up-accent); font-size: 1.3em; margin-bottom: 25px; font-weight: 800; }
+
+        .mcq-option {
+            display: block; width: 100%; text-align: left; 
+            background: rgba(255, 255, 255, 0.7); color: var(--text-color);
+            border: 2px solid transparent; padding: 15px 20px; margin-bottom: 12px; border-radius: 12px;
+            font-size: 1.1em; cursor: pointer; transition: 0.3s; font-family: var(--font-main);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+
+        .mcq-option:hover { 
+            border-color: var(--primary-accent); 
+            background: #fff; 
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(255, 107, 158, 0.2);
+        }
+        
+        .correct { background: rgba(74, 222, 128, 0.2) !important; border-color: #22c55e !important; color: #166534 !important; font-weight: 800;}
+        .incorrect { background: rgba(244, 63, 94, 0.15) !important; border-color: var(--error-accent) !important; color: #be123c !important; font-weight: 800;}
+
+        /* --- CUTE NOTE SECTION --- */
+        .cute-note-card {
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 20px; padding: 40px; margin-top: 60px; margin-bottom: 40px;
+            text-align: center; opacity: 0; transform: translateY(30px); transition: all 1s ease-out;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 218, 224, 0.8) 100%);
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.4);
+        }
+        .cute-note-card.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 600px) { .level-up-banner h1 { font-size: 2.5em; } }
+    </style>
+</head>
+<body>
+
+    <!-- THE VAULT -->
+    <div id="vault-screen">
+        <div class="vault-box glass-panel">
+            <h2>🎀 Special Access 🎀</h2>
+            <p style="color: var(--text-color); margin-bottom: 30px; font-weight: 600;">Enter the secret key to unlock your birthday surprise:</p>
+            <input type="password" id="password-input" placeholder="Secret Code">
+            <br>
+            <button class="unlock-btn" onclick="checkPassword()">Unlock 💖</button>
+            <p id="error-msg">Oops! Wrong password. Try again! 🌸</p>
+        </div>
+    </div>
+
+    <!-- THE REVEAL -->
+    <div id="main-content">
+        
+        <div class="level-up-banner glass-panel">
+            <h1>Happy Birthday! 🎂</h1>
+            <h2>Player: Aaisha 👑</h2>
+            <p style="font-size: 1.3em; color: var(--primary-accent); font-weight: 600;">[System Notification] You have officially reached Level 19! 🎉</p>
+        </div>
+
+        <div class="stats-container glass-panel">
+            <h3 style="text-align: center; border-bottom: 2px dashed rgba(255, 107, 158, 0.3); padding-bottom: 15px; margin-top: 0; color: var(--primary-accent);">✨ Your Level 19 Attributes ✨</h3>
+            
+            <div class="stat-row">
+                <div class="stat-name max-name">Cuteness: Max Level 🧸</div>
+                <div class="stat-desc">Warning: System overload. Dangerously adorable.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill stat-max" id="stat1"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name">Pretty Eyes: Ethereal Tier ✨</div>
+                <div class="stat-desc">Passive Skill: Can cast 'Mind Control' on Aditya instantly.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat2"></div></div>
+            </div>
+            
+            <div class="stat-row">
+                <div class="stat-name max-name">Helping Nature: Saint Class 🕊️</div>
+                <div class="stat-desc">Always there to carry the team (and me) when things get rough.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill stat-max" id="stat3"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name funny-name">Coolness: Level Infinity ♾️😎</div>
+                <div class="stat-desc">Effortlessly cool. Doesn't even have to try.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill stat-funny" id="stat4"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name max-name">Personality: SSS+ Rank 🌟</div>
+                <div class="stat-desc">The absolute rarest tier in the entire game. I definitely hit the jackpot.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill stat-max" id="stat5"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name funny-name">Punctuality: D-Rank ⏳</div>
+                <div class="stat-desc">Uses Time Distortion Magic to turn 5 minutes into an hour.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill stat-funny" id="stat6"></div></div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name negative-name">Validation Given to Adi: -7 / 100 📉</div>
+                <div class="stat-desc">Refuses to admit he's right or compliment him unless bribed with treats.</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill stat-negative" id="stat7"></div></div>
+            </div>
+        </div>
+
+        <h2 style="color: var(--primary-accent); margin-top: 70px; font-size: 1.8em; text-transform: uppercase; letter-spacing: 1px; text-shadow: 1px 1px 0px #fff;">🌸 Level 19 Qualification Test 🌸</h2>
+        <p style="margin-bottom: 50px; color: var(--text-color); font-weight: 600;">Passing this test is required to proceed to your gift...</p>
+
+        <!-- MCQ SECTION -->
+        <div class="mcq-container">
+            
+            <div class="mcq-card glass-panel">
+                <div class="mcq-question">1. Memory Check: When was our first kiss? 😘</div>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 1)">A) 14 Feb 2026 (Too cliché)</button>
+                <button class="mcq-option" onclick="checkAnswer(this, true, 1)">B) 15 Feb 2026</button>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 1)">C) 16 Feb 2026</button>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 1)">D) I don't remember (Instant System Crash)</button>
+            </div>
+
+            <div class="mcq-card glass-panel">
+                <div class="mcq-question">2. Memory Check: When was our first dinner date? 🍽️</div>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 2)">A) 1 March</button>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 2)">B) 3 March</button>
+                <button class="mcq-option" onclick="checkAnswer(this, true, 2)">C) 4 March</button>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 2)">D) 10 March</button>
+            </div>
+
+            <div class="mcq-card glass-panel">
+                <div class="mcq-question">3. Partner Trivia: What is Aditya's favourite sport? 🏐</div>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 3)">A) Cricket</button>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 3)">B) Badminton (Good distraction, but no!)</button>
+                <button class="mcq-option" onclick="checkAnswer(this, true, 3)">C) Volleyball</button>
+                <button class="mcq-option" onclick="checkAnswer(this, false, 3)">D) Annoying Aaisha</button>
+            </div>
+
+            <!-- Cute Final Note -->
+            <div class="cute-note-card glass-panel">
+                <h3 style="color: var(--primary-accent); font-size: 1.6em; text-transform: uppercase; margin-top: 0; letter-spacing: 1px;">🎁 Final Reward Unlocked 🎁</h3>
+                <p style="font-size: 1.4em; color: var(--text-color); font-weight: 600; line-height: 1.6;">
+                    "Happy birthday girl who makes me check my phone every five seconds! 📱💖<br><br>
+                    You are the most caring and full of beauty, and I totally want to spend my day with you. 🫶✨<br><br>
+                    With lots of love,<br>
+                    <span style="color: var(--error-accent); font-size: 1.2em;">Aaduu ❤️</span>"
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // --- VAULT LOGIC (Password: aaishaadi) ---
+        function checkPassword() {
+            const input = document.getElementById("password-input").value;
+            const correctPassword = "aaishaadi"; 
+
+            if(input.toLowerCase() === correctPassword) {
+                const vault = document.getElementById("vault-screen");
+                vault.style.opacity = "0";
+                vault.style.backdropFilter = "blur(0px)";
+                vault.style.transform = "scale(0.9)";
+                
+                setTimeout(() => {
+                    vault.style.display = "none";
+                    document.getElementById("main-content").style.display = "block";
+                    
+                    // Animate the stats
+                    setTimeout(() => {
+                        document.getElementById("stat1").style.width = "100%";
+                        document.getElementById("stat2").style.width = "99%";
+                        document.getElementById("stat3").style.width = "100%";
+                        document.getElementById("stat4").style.width = "100%"; 
+                        document.getElementById("stat5").style.width = "100%";
+                        document.getElementById("stat6").style.width = "15%"; 
+                        document.getElementById("stat7").style.width = "7%"; 
+                    }, 500);
+                }, 1000);
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        document.getElementById("password-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault(); checkPassword();
+            }
+        });
+
+        // --- MCQ LOGIC ---
+        function checkAnswer(button, isCorrect, questionNum) {
+            const card = button.parentElement;
+            const buttons = card.querySelectorAll('.mcq-option');
+            
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.cursor = "not-allowed";
+                btn.style.opacity = "0.7";
+            });
+
+            button.style.opacity = "1";
+            button.style.transform = "scale(1.02)";
+            if (isCorrect) {
+                button.classList.add('correct');
+                button.innerHTML += " ✅ Yay! Correct!";
+            } else {
+                button.classList.add('incorrect');
+                button.innerHTML += " ❌ Oops! Wrong!";
+            }
+        }
+
+        // --- SCROLL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        const cards = document.querySelectorAll('.mcq-card, .cute-note-card');
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
